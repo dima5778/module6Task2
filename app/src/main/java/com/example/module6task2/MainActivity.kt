@@ -27,12 +27,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val repository = NobelRepositoryImpl(ktorClient)
-        val viewModel = NobelViewModel(repository)
+        // Теперь мы передаем 'application' вместо репозитория.
+        // Репозиторий создается внутри самой ViewModel.
+        val viewModel = NobelViewModel(application)
 
         setContent {
-
-            // Ошибка обычно тут, если не импортирована тема или Surface
             MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),

@@ -10,15 +10,15 @@ import kotlinx.serialization.json.Json
 
 // Создаем клиент как синглтон или через переменную
 val ktorClient = HttpClient(Android) {
-    // Настройка JSON сериализации
     install(ContentNegotiation) {
         json(Json {
             ignoreUnknownKeys = true
-            prettyPrint = true
             isLenient = true
-            encodeDefaults = true
+            coerceInputValues = true
         })
     }
+    install(Logging) { level = LogLevel.INFO }
+    var authToken: String? = null
     // Логирование запросов в Logcat
     install(Logging) {
         level = LogLevel.INFO
@@ -28,3 +28,5 @@ val ktorClient = HttpClient(Android) {
         connectTimeoutMillis = 5000
     }
 }
+
+const val MY_API_BASE_URL = "http://10.0.2.2:8080"
